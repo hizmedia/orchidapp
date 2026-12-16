@@ -1249,7 +1249,7 @@ function SiteClose() {
               Privacy Policy
             </a>
             <span className="font-mono text-[11px] tracking-[0.12em] uppercase">
-              Powered by LexFlow
+              Powered by Hizmedia
             </span>
           </p>
         </div>
