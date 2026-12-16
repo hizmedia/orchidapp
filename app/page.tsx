@@ -713,8 +713,8 @@ export default function OrchidSite() {
               </ul>
             </div>
 
-            <div className="os-reveal flex flex-col items-start justify-between gap-4 border-t border-white/12 pt-5 sm:flex-row sm:items-center">
-              <p className="max-w-2xl text-[0.875rem] leading-6 text-white/60">
+            <div className="flex flex-col items-start justify-between gap-4 border-t border-white/12 pt-5 sm:flex-row sm:items-center">
+              <p className="max-w-2xl text-[0.875rem] leading-6 text-white/75">
                 Purpose-built for criminal defence teams, with AI as an assistant
                 and people responsible for every decision.
               </p>
