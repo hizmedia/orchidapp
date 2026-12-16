@@ -30,8 +30,8 @@ const instrumentSerif = Instrument_Serif({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Orchid AI Brand Guide",
-  description: "The brand guide for Orchid AI, built by Hizmedia.",
+  title: "Orchid AI",
+  description: "Criminal case management, CRM, compliance and audit for UK criminal law firms.",
   applicationName: SITE_NAME,
   robots: { index: false, follow: false },
   icons: { icon: "/icon.svg", apple: "/app-icon.png" },
