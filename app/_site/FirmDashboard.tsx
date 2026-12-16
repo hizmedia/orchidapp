@@ -1,6 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import AppPrototype from "@/components/AppPrototype";
+import DeviceFrame from "@/components/DeviceFrame";
+import { APP } from "@/lib/app-demo";
 
 /*
   Orchid's real dashboard, as the team uses it today (from our audit of the
@@ -94,10 +97,25 @@ export default function FirmDashboard() {
   const skel = "animate-pulse rounded bg-hairline";
 
   return (
-    <div
-      ref={ref}
-      className="overflow-hidden rounded-[1.5rem] border border-hairline bg-paper shadow-[0_40px_80px_-48px_rgb(11_24_55/0.55)]"
-    >
+    <div ref={ref}>
+      <div className="flex flex-col items-center gap-4 rounded-[1.5rem] border border-hairline bg-cream px-2 py-6 shadow-[0_40px_80px_-48px_rgb(11_24_55/0.3)] sm:px-4 lg:hidden">
+        <p className="font-mono text-[11px] font-semibold tracking-[0.12em] text-violet uppercase">
+          Orchid Field · Mobile dashboard
+        </p>
+        <DeviceFrame platform="ios" scale={0.62} label="Orchid Field on iPhone">
+          <AppPrototype
+            app={APP}
+            platform="ios"
+            locked={false}
+            interactive
+          />
+        </DeviceFrame>
+        <p className="max-w-xs text-center text-[13px] leading-5 text-slate">
+          The same casework, built for a phone at the police station.
+        </p>
+      </div>
+
+      <div className="hidden overflow-hidden rounded-[1.5rem] border border-hairline bg-paper shadow-[0_40px_80px_-48px_rgb(11_24_55/0.55)] lg:block">
       {/* Window bar */}
       <div className="flex items-center gap-3 border-b border-hairline bg-cream px-4 py-2.5">
         <span aria-hidden className="flex gap-1.5">
@@ -114,7 +132,7 @@ export default function FirmDashboard() {
       </div>
 
       <div className="grid lg:grid-cols-[12.5rem_minmax(0,1fr)]">
-        {/* Sidebar on wide screens, a scrolling tab row on phones. */}
+        {/* Desktop navigation. The phone view above uses Orchid Field's mobile tabs. */}
         <nav
           aria-label="Orchid sections (sample)"
           className="border-b border-hairline bg-ink text-white lg:border-r lg:border-b-0"
@@ -359,6 +377,7 @@ export default function FirmDashboard() {
             </ul>
           </div>
         </div>
+      </div>
       </div>
     </div>
   );

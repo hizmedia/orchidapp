@@ -538,9 +538,8 @@ export default function OrchidSite() {
                 </h2>
               </div>
               <p className="max-w-md text-slate sm:text-lg sm:leading-8">
-                This is the dashboard your team opens every morning. Try it: the
-                callback timer runs, and the voice agent asks before it goes
-                off.
+                See Orchid&apos;s web dashboard at a desk and Orchid Field on a
+                phone. The sample case counts and names are illustrative.
               </p>
             </div>
 
