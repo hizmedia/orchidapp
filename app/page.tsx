@@ -1018,10 +1018,10 @@ function ConceptBar() {
             Read the proposal
           </Link>
           <Link
-            href="/brand-guide"
+            href="/app"
             className="font-semibold text-white underline underline-offset-4"
           >
-            Brand guide
+            See the app
           </Link>
         </span>
       </div>
