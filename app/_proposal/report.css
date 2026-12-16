@@ -2830,3 +2830,4 @@
 /* Notes here follow the content they qualify, so they need room above, not below. */
 .mr-report .scope-note { margin-top: 32px; }
 .mr-report .wrap > .scope-note:last-child { margin-bottom: 0; }
+.mr-report .tile-grid + .fa-flat { margin-top: 32px; }

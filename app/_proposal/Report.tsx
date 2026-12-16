@@ -633,9 +633,37 @@ export default function Report() {
           <div className="wrap">
             <div className="sec-head">
               <div className="eyebrow">The live web app and orchidcrm.ai</div>
-              <h2>Priority summary.</h2>
-              <p>36 findings in the live app (17 security, 19 UX), plus a website review. Two are critical and both sit at the start of the plan: the hosting move (Orchid&apos;s Phase 0) and the lost intake (the app&apos;s first job).</p>
+              <h2>A good product is no use if no one can see it.</h2>
+              <p>Orchid&apos;s engine is strong: the code is well built and a live firm runs real cases on it. But buyers can&apos;t find it in search, the website hides it behind slow pages and claims they can&apos;t check, and the AI agent&apos;s work doesn&apos;t show. Reps can&apos;t use it where the work happens, either. So this audit starts with being seen, then covers the app itself.</p>
             </div>
+            <div className="findings">
+              <div className="finding">
+                <div className="who">Search</div>
+                <span className="finding-stat">4 indexable pages</span>
+                <h3>Google and AI search barely see it.</h3>
+                <p>No sitemap, no robots.txt and no structured data on any page.</p>
+              </div>
+              <div className="finding">
+                <div className="who">On a phone</div>
+                <span className="finding-stat">17.9s to show</span>
+                <h3>The site opens with a blank purple block.</h3>
+                <p>A 6 MB home page, with photos of 1.8 to 3.1 MB each.</p>
+              </div>
+              <div className="finding">
+                <div className="who">Trust</div>
+                <span className="finding-stat">Privacy link: &ldquo;#&rdquo;</span>
+                <h3>Solicitors check, and find gaps.</h3>
+                <p>No About, Privacy or company details, and claims that run ahead of the system.</p>
+              </div>
+              <div className="finding">
+                <div className="who">In the product</div>
+                <span className="finding-stat">U8 · High</span>
+                <h3>The AI agent&apos;s best work doesn&apos;t show.</h3>
+                <p>The dashboard says it&apos;s taking calls, but shows no calls answered or intakes created.</p>
+              </div>
+            </div>
+
+            <div className="audit-sub" style={{ marginTop: 48 }}>Priority summary: 36 findings in the live app, plus the website</div>
             <div className={`donut-row${donutRowIn ? " in-view" : ""}`} ref={donutRowRef}>
               <div className="donut-wrap">
                 <DonutChart segments={[
@@ -671,7 +699,37 @@ export default function Report() {
         <section>
           <div className="wrap">
             <div className="sec-head">
-              <div className="eyebrow">1. Mobile UX &amp; design</div>
+              <div className="eyebrow">1. Being seen: orchidcrm.ai and search</div>
+              <h2>Firms can&apos;t buy what they can&apos;t find.</h2>
+              <p>Partners look for software in Google, in AI assistants such as ChatGPT and on their phones. Today orchidcrm.ai gives them four indexable pages, no sitemap, no structured data and a main image that takes 17.9 seconds to appear on a phone. When they do find it, missing pages and unchecked claims give them reasons to doubt it. SEO, GEO and AEO together score 11 out of 30.</p>
+            </div>
+            <div className={`tile-grid${seoTileIn ? " in-view" : ""}`} ref={seoTileRef}>
+              <div className="tile"><div className="tl">SEO</div><div className="tv">4 / 10</div></div>
+              <div className="tile"><div className="tl">GEO (AI search)</div><div className="tv">3 / 10</div></div>
+              <div className="tile"><div className="tl">AEO (answers)</div><div className="tv">4 / 10</div></div>
+              <div className="tile"><div className="tl">Indexable pages</div><div className="tv">4</div></div>
+              <div className="tile"><div className="tl">robots, sitemap, llms.txt</div><div className="tv">All 404</div></div>
+              <div className="tile"><div className="tl">Structured data</div><div className="tv">None</div></div>
+              <div className="tile"><div className="tl">Home images without alt</div><div className="tv">17 of 19</div></div>
+              <div className="tile"><div className="tl">Lighthouse performance</div><div className="tv">62 / 67</div></div>
+            </div>
+            <div className="fa-flat">
+              <div className="fa-item"><div className="f-title"><span className="pri high">High</span> Claims run ahead of the system</div><div className="f-ev"><b>Evidence</b>&ldquo;UK hosted&rdquo; (live data is on shared staging today, S1), &ldquo;ISO 27001 aligned&rdquo;, &ldquo;pseudonymised before every AI call&rdquo; (the audit found unredacted data, S8), a &ldquo;12-stage workflow&rdquo; (there are 13), six firm logos under &ldquo;Trusted by&rdquo; with one firm live, WhatsApp (off by default) and &ldquo;Powered by LexFlow&rdquo; in the footer.</div><div className="f-rec"><b>Fix</b>Say only what&apos;s true today and add the rest after Phase 0. For a product selling compliance to law firms, the site must match the system exactly.</div></div>
+              <div className="fa-item"><div className="f-title"><span className="pri high">High</span> The pages buyers check first are missing</div><div className="f-ev"><b>Evidence</b>/about, /contact, /privacy and /terms all return 404. The Privacy Policy link is &ldquo;#&rdquo; while the demo form collects personal data. No company number or registered office anywhere.</div><div className="f-rec"><b>Fix</b>About, Contact, Privacy and Terms pages, and company details in the footer.</div></div>
+              <div className="fa-item"><div className="f-title"><span className="pri medium">Medium</span> Search engines get no map</div><div className="f-ev"><b>Evidence</b>robots.txt, sitemap.xml and llms.txt return 404. No structured data on any page. /security has 315 words, though it&apos;s the page buyers check most.</div><div className="f-rec"><b>Fix</b>Crawl files; Organization, SoftwareApplication and FAQ markup; fuller pages for the workflow, legal aid billing and security.</div></div>
+              <div className="fa-item"><div className="f-title"><span className="pri medium">Medium</span> Unknown addresses confuse Google</div><div className="f-ev"><b>Evidence</b>The 404 page points its canonical at the homepage and carries both &ldquo;noindex&rdquo; and &ldquo;index, follow&rdquo;.</div><div className="f-rec"><b>Fix</b>A plain 404 with noindex only.</div></div>
+            </div>
+            <p className="quick-checks-note">Already right: titles on the home page are on target, share cards are complete on every page, and the language is set to en-GB.</p>
+
+            <div className="audit-sub">Design and first impression</div>
+            <FindingGroups items={SITE_DESIGN} label="The website" />
+          </div>
+        </section>
+
+        <section>
+          <div className="wrap">
+            <div className="sec-head">
+              <div className="eyebrow">2. The app: mobile UX</div>
               <h2>Built for the desk, used in a cell block.</h2>
               <p>The office side reads well: labels match how criminal lawyers talk, the file opening sheet shows where each field came from, and there were no console errors. The trouble is the moment Orchid itself calls mobile: a rep in a custody suite, interrupted, on a phone, with patchy signal.</p>
             </div>
@@ -689,16 +747,13 @@ export default function Report() {
                 <tr><td>Interrupted workflow</td><td>Not run</td><td>Needs typing into the form. The signals point to data loss (U1).</td></tr>
               </tbody>
             </table>
-
-            <div className="audit-sub">orchidcrm.ai: design and first impression</div>
-            <FindingGroups items={SITE_DESIGN} label="The website" />
           </div>
         </section>
 
         <section>
           <div className="wrap">
             <div className="sec-head">
-              <div className="eyebrow">2. Security</div>
+              <div className="eyebrow">3. Security</div>
               <h2>Move house first.</h2>
               <p>The application is well built. Its weak points are where it runs and how people sign in. Phone work should wait until every critical and high item is closed, because putting this data on phones multiplies each one. Most of these are already in Orchid&apos;s Day-1 brief.</p>
             </div>
@@ -712,7 +767,7 @@ export default function Report() {
         <section>
           <div className="wrap">
             <div className="sec-head">
-              <div className="eyebrow">3. Technical readiness</div>
+              <div className="eyebrow">4. Technical readiness</div>
               <h2>Offline: what&apos;s possible, and what isn&apos;t.</h2>
               <p>&ldquo;Make it an offline app&rdquo; can&apos;t mean the whole platform: the voice agent, AI drafting, letters, e-signatures and claims run on servers by design. The job that really happens without signal is the rep&apos;s, at the police station. So the plan is an offline-first field app for reps, and the office keeps the web app.</p>
             </div>
@@ -753,33 +808,6 @@ export default function Report() {
                 <div className="rc-fix"><b>Plan</b>We build the sync endpoints the app needs, in Orchid&apos;s repository and reviewed by Orchid&apos;s platform team. The exact split of API work is confirmed at scoping, after a code review.</div>
               </div>
             </div>
-          </div>
-        </section>
-
-        <section>
-          <div className="wrap">
-            <div className="sec-head">
-              <div className="eyebrow">4. Website basics</div>
-              <h2>SEO, GEO and AEO: 11 out of 30.</h2>
-              <p>Clean titles and share cards, and a real FAQ. But only four pages can be indexed, there&apos;s no map for search engines, and the details solicitors and AI search both look for are missing.</p>
-            </div>
-            <div className={`tile-grid${seoTileIn ? " in-view" : ""}`} ref={seoTileRef}>
-              <div className="tile"><div className="tl">SEO</div><div className="tv">4 / 10</div></div>
-              <div className="tile"><div className="tl">GEO (AI search)</div><div className="tv">3 / 10</div></div>
-              <div className="tile"><div className="tl">AEO (answers)</div><div className="tv">4 / 10</div></div>
-              <div className="tile"><div className="tl">Indexable pages</div><div className="tv">4</div></div>
-              <div className="tile"><div className="tl">robots, sitemap, llms.txt</div><div className="tv">All 404</div></div>
-              <div className="tile"><div className="tl">Structured data</div><div className="tv">None</div></div>
-              <div className="tile"><div className="tl">Home images without alt</div><div className="tv">17 of 19</div></div>
-              <div className="tile"><div className="tl">Lighthouse performance</div><div className="tv">62 / 67</div></div>
-            </div>
-            <div className="fa-flat">
-              <div className="fa-item"><div className="f-title"><span className="pri high">High</span> Claims run ahead of the system</div><div className="f-ev"><b>Evidence</b>&ldquo;UK hosted&rdquo; (live data is on shared staging today, S1), &ldquo;ISO 27001 aligned&rdquo;, &ldquo;pseudonymised before every AI call&rdquo; (the audit found unredacted data, S8), a &ldquo;12-stage workflow&rdquo; (there are 13), six firm logos under &ldquo;Trusted by&rdquo; with one firm live, WhatsApp (off by default) and &ldquo;Powered by LexFlow&rdquo; in the footer.</div><div className="f-rec"><b>Fix</b>Say only what&apos;s true today and add the rest after Phase 0. For a product selling compliance to law firms, the site must match the system exactly.</div></div>
-              <div className="fa-item"><div className="f-title"><span className="pri high">High</span> The pages buyers check first are missing</div><div className="f-ev"><b>Evidence</b>/about, /contact, /privacy and /terms all return 404. The Privacy Policy link is &ldquo;#&rdquo; while the demo form collects personal data. No company number or registered office anywhere.</div><div className="f-rec"><b>Fix</b>About, Contact, Privacy and Terms pages, and company details in the footer.</div></div>
-              <div className="fa-item"><div className="f-title"><span className="pri medium">Medium</span> Search engines get no map</div><div className="f-ev"><b>Evidence</b>robots.txt, sitemap.xml and llms.txt return 404. No structured data on any page. /security has 315 words, though it&apos;s the page buyers check most.</div><div className="f-rec"><b>Fix</b>Crawl files; Organization, SoftwareApplication and FAQ markup; fuller pages for the workflow, legal aid billing and security.</div></div>
-              <div className="fa-item"><div className="f-title"><span className="pri medium">Medium</span> Unknown addresses confuse Google</div><div className="f-ev"><b>Evidence</b>The 404 page points its canonical at the homepage and carries both &ldquo;noindex&rdquo; and &ldquo;index, follow&rdquo;.</div><div className="f-rec"><b>Fix</b>A plain 404 with noindex only.</div></div>
-            </div>
-            <p className="quick-checks-note">Already right: titles on the home page are on target, share cards are complete on every page, and the language is set to en-GB.</p>
           </div>
         </section>
 

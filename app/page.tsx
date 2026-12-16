@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import RevealObserver from "@/components/RevealObserver";
 import { pageMeta } from "@/lib/meta";
 import ChallengeScroller from "./_site/ChallengeScroller";
+import FirmDashboard from "./_site/FirmDashboard";
 import {
   AccessLive,
   ClaimLive,
@@ -520,50 +521,91 @@ export default function OrchidSite() {
           </div>
         </section>
 
-        {/* Dashboards that drive decisions. */}
-        <section aria-labelledby="dashboards-heading" className="bg-paper">
-          <div className="mx-auto flex w-full max-w-6xl flex-col gap-12 px-5 py-20 sm:py-24">
-            <SectionIntro
-              id="dashboards-heading"
-              eyebrow="Dashboards that drive decisions"
-              title="The whole firm at a glance"
-            >
-              Illustrative figures shown in a sample managing-partner dashboard.
-            </SectionIntro>
-            <div className="os-reveal overflow-hidden rounded-[1.75rem] border border-hairline bg-paper shadow-[0_40px_80px_-48px_rgb(11_24_55/0.55)]">
-              <div className="flex items-center justify-between gap-3 border-b border-hairline bg-cream px-5 py-4 sm:px-6">
-                <span className="flex flex-col">
-                  <span className="font-display text-[1.125rem] font-semibold">
-                    Managing partner
-                  </span>
-                  <span className="text-[13px] text-slate">
-                    Sample firm · this month
-                  </span>
-                </span>
-                <span className="rounded-full bg-mist px-3 py-1 text-[12px] font-semibold text-violet">
-                  Illustrative
-                </span>
+        {/* Dashboards: the real Orchid dashboard as it is today, then partner analytics, which aren't built yet. */}
+        <section
+          aria-labelledby="dashboards-heading"
+          className="border-y border-hairline bg-cream"
+        >
+          <div className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-5 py-20 sm:gap-12 sm:py-24">
+            <div className="os-reveal flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
+              <div className="flex flex-col items-start gap-3">
+                <Eyebrow>Dashboards that drive decisions</Eyebrow>
+                <h2
+                  id="dashboards-heading"
+                  className="font-display text-[1.875rem] leading-tight font-semibold tracking-[-0.03em] text-balance sm:text-[2.75rem]"
+                >
+                  The whole firm at a glance
+                </h2>
               </div>
-              <ul className="grid grid-cols-2 lg:grid-cols-4">
-                {[
-                  ["£1.2M", "Billed this month", 72],
-                  ["412", "Active matters", 58],
-                  ["92%", "LAA collection rate", 92],
-                  ["27 days", "Avg. time to bill", 40],
-                ].map(([n, l, bar], i) => (
-                  <li
-                    key={l as string}
-                    className={`flex flex-col gap-3 p-5 sm:p-7 ${i % 2 ? "border-l" : ""} ${i > 1 ? "border-t lg:border-t-0" : ""} ${i === 2 ? "lg:border-l" : ""} border-hairline`}
+              <p className="max-w-md text-slate sm:text-lg sm:leading-8">
+                This is the dashboard your team opens every morning. Try it: the
+                callback timer runs, and the voice agent asks before it goes
+                off.
+              </p>
+            </div>
+
+            <div className="os-reveal">
+              <FirmDashboard />
+            </div>
+
+            {/* What doesn't exist yet, said plainly. */}
+            <div className="os-reveal-late grid gap-6 rounded-[1.75rem] border border-dashed border-violet/40 bg-paper p-5 sm:p-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center lg:gap-10">
+              <div className="flex flex-col items-start gap-3">
+                <span className="inline-flex items-center gap-2 rounded-full bg-violet/10 px-3 py-1 text-[0.8125rem] font-semibold text-violet">
+                  <span
+                    aria-hidden
+                    className="size-1.5 rounded-full bg-violet"
+                  />
+                  Not built yet
+                </span>
+                <h3 className="font-display text-[1.5rem] leading-tight font-semibold tracking-[-0.02em] sm:text-[1.875rem]">
+                  Partner analytics, coming next
+                </h3>
+                <p className="text-slate">
+                  Billing, LAA collection and time to bill, in one view for
+                  managing partners. It isn&apos;t in Orchid today. Firms who
+                  join now help decide what goes in it.
+                </p>
+                <a
+                  href="#start"
+                  className="mt-1 inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 font-display text-[0.9375rem] font-semibold text-white hover:bg-ink/85"
+                >
+                  Help shape it
+                  <svg
+                    aria-hidden
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
                   >
-                    <span className="font-display text-[2rem] leading-none font-semibold tracking-[-0.03em] sm:text-[2.75rem]">
-                      {n}
-                    </span>
-                    <span className="text-slate">{l}</span>
-                    <span className="h-1.5 rounded-full bg-mist">
-                      <span
-                        className="block h-full rounded-full bg-violet"
-                        style={{ width: `${bar}%` }}
-                      />
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </a>
+              </div>
+              <ul
+                className="grid gap-2.5 sm:grid-cols-3"
+                aria-label="Planned figures"
+              >
+                {[
+                  "Billed this month",
+                  "LAA collection rate",
+                  "Average time to bill",
+                ].map((label) => (
+                  <li
+                    key={label}
+                    className="flex flex-col gap-3 rounded-xl border border-dashed border-hairline bg-cream/60 p-4"
+                  >
+                    <span className="text-[12px] text-slate">{label}</span>
+                    <span
+                      aria-hidden
+                      className="h-7 w-20 rounded bg-[repeating-linear-gradient(135deg,rgb(155_127_184/0.18)_0_6px,transparent_6px_12px)]"
+                    />
+                    <span className="font-mono text-[11px] tracking-[0.08em] text-violet uppercase">
+                      Planned
                     </span>
                   </li>
                 ))}
@@ -699,48 +741,95 @@ export default function OrchidSite() {
               We don&apos;t drop software and disappear. Every firm receives
               structured onboarding designed around criminal practice realities.
             </SectionIntro>
-            <ol className="grid gap-4 md:grid-cols-5">
-              {[
-                [
-                  "Discovery & alignment",
-                  "We map your firm's workflows, compliance obligations, and integration requirements.",
-                ],
-                [
-                  "Secure onboarding",
-                  "Dedicated environment provisioning, data migration planning, and role configuration.",
-                ],
-                [
-                  "Pilot deployment",
-                  "A controlled rollout with a partner-led team before firm-wide adoption.",
-                ],
-                [
-                  "Training & adoption",
-                  "Role-based training for fee earners, clerks, and compliance officers.",
-                ],
-                [
-                  "Continuous optimisation",
-                  "Quarterly reviews, regulatory updates, and roadmap access as your practice evolves.",
-                ],
-              ].map(([title, text], i) => (
-                <li
-                  key={title}
-                  className={`${i % 2 ? "os-reveal-late" : "os-reveal"} relative flex flex-col gap-3 rounded-2xl border border-hairline bg-paper p-5`}
-                >
-                  <span className="flex items-center justify-between">
-                    <span className="inline-flex size-9 items-center justify-center rounded-full bg-ink font-mono text-[13px] text-white">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <span className="font-mono text-[11px] tracking-[0.12em] text-slate uppercase">
-                      Step {String(i + 1).padStart(2, "0")}
-                    </span>
+            <div className="grid gap-6 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-10">
+              {/* Step one: where every firm starts, with the way in. */}
+              <div className="os-reveal relative flex flex-col gap-4 overflow-hidden rounded-[1.75rem] bg-ink p-6 text-white sm:p-8 lg:sticky lg:top-28 lg:self-start">
+                <div
+                  aria-hidden
+                  className="absolute -top-24 -right-24 size-64 rounded-full bg-orchid opacity-30 mix-blend-screen blur-3xl"
+                />
+                <span className="relative flex items-center gap-3">
+                  <span className="inline-flex size-10 items-center justify-center rounded-full bg-brass font-mono text-[13px] font-semibold text-ink">
+                    01
                   </span>
-                  <h3 className="font-display text-[1.125rem] font-semibold">
-                    {title}
-                  </h3>
-                  <p className="text-[0.9375rem] text-slate">{text}</p>
-                </li>
-              ))}
-            </ol>
+                  <span className="font-mono text-[12px] tracking-[0.12em] text-orchid-soft uppercase">
+                    Where every firm starts
+                  </span>
+                </span>
+                <h3 className="relative font-display text-[1.75rem] leading-tight font-semibold tracking-[-0.02em] sm:text-[2.125rem]">
+                  Discovery &amp; alignment
+                </h3>
+                <p className="relative text-white/75 sm:text-lg sm:leading-8">
+                  We map your firm&apos;s workflows, compliance obligations, and
+                  integration requirements.
+                </p>
+                <div className="relative mt-2 flex flex-wrap items-center gap-3">
+                  <a
+                    href="#start"
+                    className="inline-flex items-center gap-2 rounded-full bg-brass px-5 py-3 font-display text-[1rem] font-semibold text-ink transition hover:brightness-105"
+                  >
+                    Book your discovery call
+                    <svg
+                      aria-hidden
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M5 12h14M13 6l6 6-6 6" />
+                    </svg>
+                  </a>
+                  <span className="text-[13px] text-white/60">
+                    No commitment required.
+                  </span>
+                </div>
+              </div>
+
+              {/* Steps two to five, on one line. */}
+              <ol className="relative flex flex-col">
+                <span
+                  aria-hidden
+                  className="absolute top-5 bottom-5 left-5 w-px bg-hairline"
+                />
+                {[
+                  [
+                    "Secure onboarding",
+                    "Dedicated environment provisioning, data migration planning, and role configuration.",
+                  ],
+                  [
+                    "Pilot deployment",
+                    "A controlled rollout with a partner-led team before firm-wide adoption.",
+                  ],
+                  [
+                    "Training & adoption",
+                    "Role-based training for fee earners, clerks, and compliance officers.",
+                  ],
+                  [
+                    "Continuous optimisation",
+                    "Quarterly reviews, regulatory updates, and roadmap access as your practice evolves.",
+                  ],
+                ].map(([title, text], i) => (
+                  <li
+                    key={title}
+                    className={`${i % 2 ? "os-reveal-late" : "os-reveal"} relative flex gap-5 pb-8 last:pb-0`}
+                  >
+                    <span className="relative z-10 inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-hairline bg-paper font-mono text-[13px] font-semibold text-ink">
+                      {String(i + 2).padStart(2, "0")}
+                    </span>
+                    <span className="flex flex-col gap-1.5 pt-1.5">
+                      <h3 className="font-display text-[1.25rem] font-semibold">
+                        {title}
+                      </h3>
+                      <p className="text-slate">{text}</p>
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </div>
           </div>
         </section>
 
@@ -903,81 +992,9 @@ export default function OrchidSite() {
             </div>
           </div>
         </section>
-
-        {/* See Orchid AI in action: the hero's navy again, curved the other way. */}
-        <section
-          id="start"
-          aria-labelledby="start-heading"
-          className="relative z-10 -mt-10 scroll-mt-24 overflow-clip rounded-t-[50%_2.5rem] bg-ink text-white sm:-mt-20 sm:rounded-t-[50%_5rem]"
-        >
-          <div
-            aria-hidden
-            className={`absolute inset-0 ${gridLines} [mask-image:radial-gradient(ellipse_70%_70%_at_50%_45%,black,transparent)]`}
-          />
-          <div
-            aria-hidden
-            className="absolute bottom-0 left-1/2 h-[30rem] w-[60rem] -translate-x-1/2 translate-y-1/3 bg-[radial-gradient(closest-side,rgb(155_127_184/0.5),transparent)]"
-          />
-          <div className="relative mx-auto grid w-full max-w-5xl items-center gap-14 px-5 pt-28 pb-24 sm:pt-36 md:grid-cols-[1.1fr_1fr]">
-            <div className="os-reveal flex flex-col gap-6">
-              <p className="inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[0.875rem] font-semibold text-white/90">
-                <span
-                  aria-hidden
-                  className="size-2 rounded-full bg-[#5fc79c]"
-                />{" "}
-                Now live · UK hosted
-              </p>
-              <h2
-                id="start-heading"
-                className="font-display text-[2.5rem] leading-[1.05] font-semibold tracking-[-0.035em] sm:text-[3.5rem]"
-              >
-                See Orchid AI <span className={softText}>in action</span>
-              </h2>
-              <p className="max-w-md text-white/75 sm:text-lg sm:leading-8">
-                Following a successful launch in Birmingham on 1 September 2026,
-                Orchid AI is now live and onboarding selected UK criminal law
-                firms. Book a demonstration to explore the platform with our
-                team and discuss onboarding for your firm.
-              </p>
-            </div>
-            <div className="os-reveal-late flex flex-col gap-6 rounded-[1.75rem] bg-paper p-6 text-ink shadow-[0_40px_80px_-32px_rgb(0_0_0/0.7)] sm:p-8">
-              <p className="font-display text-[1.5rem] font-semibold">
-                What your demonstration includes
-              </p>
-              <ul className="flex flex-col gap-3">
-                {[
-                  "A tailored walkthrough of the live platform",
-                  "The 13-stage criminal workflow from intake to billing",
-                  "AI governance, compliance and audit in practice",
-                  "A conversation about onboarding for your firm",
-                ].map((t) => (
-                  <li key={t} className="flex items-center gap-3">
-                    <span
-                      aria-hidden
-                      className="inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-mist text-violet"
-                    >
-                      <Check />
-                    </span>
-                    {t}
-                  </li>
-                ))}
-              </ul>
-              <a
-                href={DEMO_HREF}
-                className={`${pill} min-h-12 w-full gap-2 bg-brass px-6 text-ink hover:bg-brass-soft`}
-              >
-                Book a demonstration <span aria-hidden>→</span>
-              </a>
-              <p className="text-center text-[0.8125rem] text-slate">
-                No commitment required. We will only use your details to arrange
-                your demonstration and follow up on onboarding.
-              </p>
-            </div>
-          </div>
-        </section>
       </main>
 
-      <SiteFooter />
+      <SiteClose />
       <RevealObserver />
     </div>
   );
@@ -1071,79 +1088,171 @@ function SiteHeader() {
   );
 }
 
-function SiteFooter() {
+/**
+ * The close of the page: the call to book a demonstration and the footer, in
+ * one navy block that curves up over the section before it. The demonstration
+ * words are Orchid's own.
+ */
+function SiteClose() {
+  const linkCols: [string, [string, string][]][] = [
+    [
+      "Platform",
+      [
+        ["Case workflow", "#platform"],
+        ["AI governance", "#platform"],
+        ["CRM & comms", "#platform"],
+        ["Billing & payments", "#platform"],
+      ],
+    ],
+    [
+      "Company",
+      [
+        ["Security", "#compliance"],
+        ["Implementation", "#process"],
+        ["FAQ", "#faq"],
+        ["Contact us", "mailto:info@orchidcrm.ai"],
+      ],
+    ],
+  ];
   return (
-    <footer className="bg-ink text-white">
-      <div className="mx-auto grid w-full max-w-6xl gap-12 px-5 pt-14 pb-10 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
-        <div className="flex flex-col gap-4">
-          <Wordmark size={38} />
-          <p className="max-w-xs text-white/70">
-            AI-powered criminal case management and compliance automation for UK
-            criminal law practices.
-          </p>
+    <div className="relative z-10 -mt-10 overflow-clip rounded-t-[50%_2.5rem] bg-ink text-white sm:-mt-20 sm:rounded-t-[50%_5rem]">
+      <div
+        aria-hidden
+        className={`absolute inset-x-0 top-0 h-[44rem] ${gridLines} [mask-image:radial-gradient(ellipse_60%_60%_at_50%_35%,black,transparent)]`}
+      />
+      <div
+        aria-hidden
+        className="absolute top-40 left-1/2 h-[32rem] w-[64rem] -translate-x-1/2 bg-[radial-gradient(closest-side,rgb(155_127_184/0.38),transparent)]"
+      />
+
+      {/* Book a demonstration */}
+      <section
+        id="start"
+        aria-labelledby="start-heading"
+        className="relative mx-auto flex w-full max-w-4xl scroll-mt-24 flex-col items-center gap-6 px-5 pt-24 text-center sm:pt-36"
+      >
+        <p className="os-reveal inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[0.875rem] font-semibold text-white/90">
+          <span aria-hidden className="size-2 rounded-full bg-[#5fc79c]" />
+          Now live · UK hosted
+        </p>
+        <h2
+          id="start-heading"
+          className="os-reveal font-display text-[2.5rem] leading-[1.02] font-semibold tracking-[-0.04em] text-balance sm:text-[4.5rem]"
+        >
+          See Orchid AI <span className={softText}>in action</span>
+        </h2>
+        <p className="os-reveal max-w-2xl text-white/75 sm:text-lg sm:leading-8">
+          Following a successful launch in Birmingham on 1 September 2026,
+          Orchid AI is now live and onboarding selected UK criminal law firms.
+          Book a demonstration to explore the platform with our team and discuss
+          onboarding for your firm.
+        </p>
+        <div className="os-reveal-late flex w-full flex-col items-center gap-4">
           <p className="font-mono text-[12px] tracking-[0.12em] text-orchid-soft uppercase">
-            Powered by LexFlow
+            What your demonstration includes
           </p>
-        </div>
-        {[
-          [
-            "Platform",
-            [
-              ["Case workflow", "#platform"],
-              ["AI governance", "#platform"],
-              ["CRM & comms", "#platform"],
-              ["Billing & payments", "#platform"],
-            ],
-          ],
-          [
-            "Trust",
-            [
-              ["Security", "#compliance"],
-              ["SQM & Lexcel", "#compliance"],
-              ["Book a demonstration", DEMO_HREF],
-              ["FAQ", "#faq"],
-            ],
-          ],
-          [
-            "Get started",
-            [
-              ["Book a demonstration", DEMO_HREF],
-              ["Contact us", "mailto:info@orchidcrm.ai"],
-              ["FAQs", "#faq"],
-              ["Privacy Policy", "#top"],
-            ],
-          ],
-        ].map(([title, links]) => (
-          <nav
-            key={title as string}
-            aria-label={title as string}
-            className="flex flex-col gap-1"
-          >
-            <p className="mb-2 font-mono text-[12px] tracking-[0.12em] text-orchid-soft uppercase">
-              {title as string}
-            </p>
-            {(links as string[][]).map(([label, href]) => (
-              <a
-                key={label}
-                href={href}
-                className="flex min-h-10 w-fit items-center text-white/75 hover:text-white"
+          <ul className="flex flex-wrap justify-center gap-2">
+            {[
+              "A tailored walkthrough of the live platform",
+              "The 13-stage criminal workflow from intake to billing",
+              "AI governance, compliance and audit in practice",
+              "A conversation about onboarding for your firm",
+            ].map((t) => (
+              <li
+                key={t}
+                className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/5 py-1.5 pr-3.5 pl-1.5 text-left text-[0.875rem] text-white/85"
               >
-                {label}
-              </a>
+                <span
+                  aria-hidden
+                  className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-brass text-ink"
+                >
+                  <Check />
+                </span>
+                {t}
+              </li>
             ))}
-          </nav>
-        ))}
-      </div>
-      <div className="border-t border-white/10">
-        <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-5 py-6 text-[0.8125rem] text-white/60 sm:flex-row sm:justify-between">
-          <p>
-            © 2026 Orchid AI Ltd. All rights reserved. Registered in England &
-            Wales.
-          </p>
-          <p>UK data residency. ISO 27001 aligned. GDPR compliant</p>
+          </ul>
         </div>
-      </div>
-    </footer>
+        <div className="os-reveal-late flex flex-col items-center gap-3 pt-2">
+          <a
+            href={DEMO_HREF}
+            className={`${pill} min-h-14 gap-2 bg-brass px-8 text-[1.0625rem] text-ink hover:bg-brass-soft`}
+          >
+            Book a demonstration <span aria-hidden>→</span>
+          </a>
+          <p className="max-w-sm text-[0.8125rem] text-white/55">
+            No commitment required. We will only use your details to arrange
+            your demonstration and follow up on onboarding.
+          </p>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="relative mx-auto w-full max-w-6xl px-5 pt-20 sm:pt-28">
+        <div className="grid gap-10 border-t border-white/10 pt-10 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr]">
+          <div className="flex flex-col gap-4 sm:col-span-2 lg:col-span-1">
+            <Wordmark size={34} />
+            <p className="max-w-sm text-white/70">
+              AI-powered criminal case management and compliance automation for
+              UK criminal law practices.
+            </p>
+            <ul className="flex flex-wrap gap-2" aria-label="Compliance">
+              {["UK data residency", "ISO 27001 aligned", "GDPR compliant"].map(
+                (t) => (
+                  <li
+                    key={t}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-white/12 px-2.5 py-1 text-[12px] font-semibold text-white/80"
+                  >
+                    <span aria-hidden className="text-brass">
+                      <Check />
+                    </span>
+                    {t}
+                  </li>
+                ),
+              )}
+            </ul>
+          </div>
+          {linkCols.map(([title, links]) => (
+            <nav key={title} aria-label={title} className="flex flex-col">
+              <p className="mb-2 font-mono text-[12px] tracking-[0.12em] text-orchid-soft uppercase">
+                {title}
+              </p>
+              {links.map(([label, href]) => (
+                <a
+                  key={label}
+                  href={href}
+                  className="flex min-h-10 w-fit items-center text-white/75 transition-colors hover:text-white"
+                >
+                  {label}
+                </a>
+              ))}
+            </nav>
+          ))}
+        </div>
+
+        <p
+          aria-hidden
+          className="mt-12 font-display text-[23vw] leading-[0.8] font-semibold tracking-[-0.06em] whitespace-nowrap text-white/[0.06] select-none sm:mt-16 lg:text-[14.5rem]"
+        >
+          Orchid AI
+        </p>
+
+        <div className="flex flex-col gap-2 border-t border-white/10 py-6 text-[0.8125rem] text-white/55 sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            © 2026 Orchid AI Ltd. All rights reserved. Registered in England
+            &amp; Wales.
+          </p>
+          <p className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <a href="#top" className="hover:text-white">
+              Privacy Policy
+            </a>
+            <span className="font-mono text-[11px] tracking-[0.12em] uppercase">
+              Powered by LexFlow
+            </span>
+          </p>
+        </div>
+      </footer>
+    </div>
   );
 }
 
