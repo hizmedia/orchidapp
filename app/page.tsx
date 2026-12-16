@@ -613,114 +613,117 @@ export default function OrchidSite() {
           </div>
         </section>
 
-        {/* Why Orchid AI, and the comparison with generic practice management. */}
+        {/* Why Orchid AI: a criminal case workflow, with the firm-wide capabilities around it. */}
         <section
           id="why"
           aria-labelledby="why-heading"
-          className="scroll-mt-24 border-y border-hairline bg-cream"
+          className="relative scroll-mt-24 overflow-hidden bg-ink text-white"
         >
-          <div className="mx-auto flex w-full max-w-6xl flex-col gap-12 px-5 py-20 sm:py-24">
-            <SectionIntro
-              id="why-heading"
-              eyebrow="Why Orchid AI"
-              title="Built for criminal law. Driven by AI."
-            >
-              Generic practice management was never designed for the complexity
-              of criminal defence. Orchid AI was.
-            </SectionIntro>
-            <div className="grid gap-10 lg:grid-cols-[1fr_1.15fr] lg:items-start">
-              <ul className="grid gap-4 sm:grid-cols-2">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -top-56 -right-48 size-[38rem] rounded-full bg-[radial-gradient(closest-side,rgb(155_127_184/0.24),transparent)]"
+          />
+          <div className="relative mx-auto flex w-full max-w-6xl flex-col gap-10 px-5 py-20 sm:gap-12 sm:py-24">
+            <div className="os-reveal grid gap-5 lg:grid-cols-[1fr_0.72fr] lg:items-end lg:gap-12">
+              <div className="flex flex-col items-start gap-4">
+                <Eyebrow dark>Why Orchid AI</Eyebrow>
+                <h2
+                  id="why-heading"
+                  className="max-w-3xl font-display text-[2.25rem] leading-[1.05] font-semibold tracking-[-0.035em] text-balance sm:text-[3.5rem]"
+                >
+                  Criminal defence has its own rhythm.
+                  <span className="text-orchid-soft"> Orchid is built around it.</span>
+                </h2>
+              </div>
+              <p className="max-w-xl text-[0.9375rem] leading-7 text-white/70 sm:text-lg sm:leading-8">
+                From the first client details to billing, keep the case journey,
+                compliance work and AI assistance connected in one platform.
+              </p>
+            </div>
+
+            <div className="grid gap-4 lg:grid-cols-[0.82fr_1.18fr]">
+              <div className="os-reveal flex flex-col justify-between gap-10 overflow-hidden rounded-[1.75rem] bg-paper p-6 text-ink sm:p-8">
+                <div className="flex items-start justify-between gap-4">
+                  <span className="font-mono text-[11px] font-semibold tracking-[0.14em] text-violet uppercase">
+                    One connected case journey
+                  </span>
+                  <span className="rounded-full bg-mist px-3 py-1 font-mono text-[11px] font-semibold text-violet">
+                    UK criminal practice
+                  </span>
+                </div>
+                <div>
+                  <p className="font-display text-[6.5rem] leading-[0.82] font-semibold tracking-[-0.08em] sm:text-[8rem]">
+                    13
+                  </p>
+                  <p className="mt-4 max-w-xs font-display text-[1.375rem] leading-tight font-semibold sm:text-[1.625rem]">
+                    stages from client entry to billing
+                  </p>
+                </div>
+                <div>
+                  <div
+                    aria-hidden
+                    className="relative h-px bg-hairline"
+                  >
+                    <span className="absolute top-1/2 left-0 size-3 -translate-y-1/2 rounded-full border-[3px] border-violet bg-paper" />
+                    <span className="absolute top-1/2 right-0 size-3 -translate-y-1/2 rounded-full border-[3px] border-brass bg-paper" />
+                  </div>
+                  <div className="mt-3 flex justify-between font-mono text-[10px] tracking-[0.08em] text-slate uppercase sm:text-[11px]">
+                    <span>Client entry</span>
+                    <span>Billing</span>
+                  </div>
+                </div>
+              </div>
+
+              <ul className="grid gap-3 sm:grid-cols-2">
                 {[
                   [
-                    "Built for criminal law",
-                    "Designed around real UK criminal practice, legal aid and private matters.",
+                    "Casework, not generic matters",
+                    "A workflow shaped around UK criminal practice, legal aid and private cases.",
                   ],
                   [
-                    "AI with control",
-                    "Powerful AI that assists and drafts. You review. You approve. You stay in charge.",
+                    "AI with a solicitor in control",
+                    "Use AI to assist with summaries and drafts. Your team reviews and approves the work.",
                   ],
                   [
-                    "Compliance by design",
-                    "SQM and Lexcel ready, with audit evidence captured as you work.",
+                    "Compliance in the day-to-day",
+                    "SQM and Lexcel aligned processes keep supervision and audit evidence close to the work.",
                   ],
                   [
-                    "Drive growth",
-                    "Improve efficiency, visibility and profitability across the whole firm.",
+                    "A clearer view across the firm",
+                    "See callbacks, case progress and work waiting for attention from one shared dashboard.",
                   ],
                 ].map(([title, text], i) => (
                   <li
                     key={title}
-                    className={`${i % 2 ? "os-reveal-late" : "os-reveal"} flex flex-col gap-3 rounded-2xl border border-hairline bg-paper p-6`}
+                    className={`${i % 2 ? "os-reveal-late" : "os-reveal"} flex min-h-48 flex-col justify-between gap-6 rounded-2xl border border-white/12 bg-white/[0.045] p-5 sm:p-6`}
                   >
-                    <span
-                      aria-hidden
-                      className="inline-flex size-9 items-center justify-center rounded-full bg-ink font-mono text-[12px] text-white"
-                    >
-                      {String(i + 1).padStart(2, "0")}
+                    <span className="font-mono text-[11px] tracking-[0.12em] text-brass uppercase">
+                      0{i + 1} / Why it matters
                     </span>
-                    <h3 className="font-display text-[1.125rem] font-semibold">
-                      {title}
-                    </h3>
-                    <p className="text-[0.9375rem] text-slate">{text}</p>
+                    <div className="flex flex-col gap-2">
+                      <h3 className="font-display text-[1.125rem] leading-snug font-semibold sm:text-[1.25rem]">
+                        {title}
+                      </h3>
+                      <p className="text-[0.875rem] leading-6 text-white/65">
+                        {text}
+                      </p>
+                    </div>
                   </li>
                 ))}
               </ul>
+            </div>
 
-              <div className="os-reveal-late overflow-hidden rounded-[1.5rem] border border-hairline bg-paper">
-                <table className="w-full text-left text-[0.9375rem]">
-                  <caption className="sr-only">
-                    Orchid AI compared with generic practice management software
-                  </caption>
-                  <thead>
-                    <tr>
-                      <th
-                        scope="col"
-                        className="px-5 py-4 font-display font-semibold"
-                      >
-                        Capability
-                      </th>
-                      <th
-                        scope="col"
-                        className="w-28 bg-ink px-3 py-4 text-center font-display font-semibold text-white"
-                      >
-                        Orchid AI
-                      </th>
-                      <th
-                        scope="col"
-                        className="w-28 px-3 py-4 text-center font-display font-semibold text-slate"
-                      >
-                        Generic PMS
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {[
-                      "13-stage criminal workflow",
-                      "SQM / Lexcel aligned compliance",
-                      "AI with human approval gates",
-                      "LAA billing integration",
-                      "RAG document intelligence",
-                      "Multi-channel CRM (WhatsApp/SMS)",
-                    ].map((row) => (
-                      <tr key={row} className="border-t border-hairline">
-                        <th scope="row" className="px-5 py-3.5 font-semibold">
-                          {row}
-                        </th>
-                        <td className="bg-ink/[0.04] px-3 py-3.5 text-center">
-                          <span className="inline-flex size-6 items-center justify-center rounded-full bg-brass text-ink">
-                            <Check />
-                            <span className="sr-only">Yes</span>
-                          </span>
-                        </td>
-                        <td className="px-3 py-3.5 text-center text-slate">
-                          <span aria-hidden>–</span>
-                          <span className="sr-only">No</span>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+            <div className="os-reveal flex flex-col items-start justify-between gap-4 border-t border-white/12 pt-5 sm:flex-row sm:items-center">
+              <p className="max-w-2xl text-[0.875rem] leading-6 text-white/60">
+                Purpose-built for criminal defence teams, with AI as an assistant
+                and people responsible for every decision.
+              </p>
+              <a
+                href="#platform"
+                className="inline-flex shrink-0 items-center gap-2 rounded-full bg-brass px-5 py-2.5 font-display text-sm font-semibold text-ink transition-colors hover:bg-brass-soft"
+              >
+                Explore the platform <span aria-hidden>→</span>
+              </a>
             </div>
           </div>
         </section>
