@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Host_Grotesk, Instrument_Serif } from "next/font/google";
 import ScrollProgress from "@/components/ScrollProgress";
-import FloatingCTA from "@/components/FloatingCTA";
 import { SITE_URL, SITE_NAME } from "@/lib/meta";
 import "./globals.css";
 
@@ -54,7 +53,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <ScrollProgress />
         {children}
-        <FloatingCTA />
       </body>
     </html>
   );
