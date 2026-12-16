@@ -213,22 +213,6 @@ export default function Platform() {
         </div>
       </section>
 
-      {/* ---------- PROOF ---------- */}
-      <section style={{ borderBottom: "none" }}>
-        <div className="wrap">
-          <div className="sec-head">
-            <div className="eyebrow">Already built and running</div>
-            <h2>The website concept follows Drawn, a product we built and run.</h2>
-            <p>Drawn (bookdrawn.com) is Hizmedia&apos;s own booking platform for UK blood testing clinics: a Next.js and TypeScript product with patient booking, a clinic dashboard, UK hosting and GDPR paperwork, and a marketing site whose front page is the model for Orchid&apos;s.</p>
-          </div>
-          <ul className="fix-list in-view">
-            <li>Same stack as Orchid&apos;s web app: Next.js, React and TypeScript, so the website and app share types and tooling with the platform</li>
-            <li>Health data handled under UK GDPR, with a DPIA, record of processing and breach plan written alongside the product</li>
-            <li>Interactive product demos on the front page, built from the real product&apos;s rules rather than screenshots</li>
-          </ul>
-          <div className="scope-note">To confirm at scoping: which store apps we show as references; repository access under NDA so we can size the API work; and who on Orchid&apos;s platform team owns the sync endpoints the app needs.</div>
-        </div>
-      </section>
     </div>
   );
 }
